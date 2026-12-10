@@ -1,4 +1,4 @@
-# quiz-app-microservice
+# quiz-app-microservices
 A quiz management system built using Spring Boot and Spring Cloud, following the Microservices Architecture.
 
 The project aims to explore microservices concepts through a practical implementation, including service discovery, API Gateway, inter-service communication, and load balancing.
