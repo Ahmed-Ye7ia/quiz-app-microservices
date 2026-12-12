@@ -45,15 +45,15 @@ public class QuestionController {
     }
 
     @GetMapping("generate")
-        public ResponseEntity<List<Integer>> generateQuestionIds(@RequestParam String category,
+        public ResponseEntity<List<Integer>> generateQuestions(@RequestParam String category,
                                                      @RequestParam Integer numQ)
     {
         return questionService.generateQuestionIds(category, numQ);
     }
     @PostMapping("generate")
-    public ResponseEntity<List<QuestionDTO>> generateQuestions(@RequestBody List<Integer> questionIds)
+    public ResponseEntity<List<QuestionDTO>> getQuestions(@RequestBody List<Integer> questionIds)
     {
-        return questionService.generateQuestions(questionIds);
+        return questionService.getQuestions(questionIds);
     }
     @PostMapping("getScore")
     public ResponseEntity<Integer> submitQuiz(@RequestBody List<Answer> userAnswer)
