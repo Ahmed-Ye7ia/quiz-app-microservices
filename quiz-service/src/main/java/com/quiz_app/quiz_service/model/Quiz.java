@@ -13,6 +13,6 @@ public class Quiz {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Integer id;
     private String title;
-    @ManyToMany
-    private List<QuestionDTO> questions;
+    @ElementCollection
+    private List<Integer> questionIds;
 }
