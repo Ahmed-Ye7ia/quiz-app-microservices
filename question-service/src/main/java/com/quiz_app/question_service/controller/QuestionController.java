@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("question")
+@RequestMapping("questions")
 public class QuestionController {
     @Autowired
     QuestionService questionService;
@@ -50,12 +50,12 @@ public class QuestionController {
     {
         return questionService.generateQuestionIds(category, numQ);
     }
-    @PostMapping("generate")
+    @PostMapping("by-ids")
     public ResponseEntity<List<QuestionDTO>> getQuestions(@RequestBody List<Integer> questionIds)
     {
         return questionService.getQuestions(questionIds);
     }
-    @PostMapping("getScore")
+    @PostMapping("score")
     public ResponseEntity<Integer> submitQuiz(@RequestBody List<Answer> userAnswer)
     {
         return questionService.calculateResult(userAnswer);
