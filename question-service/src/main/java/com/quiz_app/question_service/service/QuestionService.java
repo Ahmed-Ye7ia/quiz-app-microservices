@@ -18,8 +18,8 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 public class QuestionService {
-    QuestionRepo questionRepo;
-    QuestionMapper questionMapper;
+    private final QuestionRepo questionRepo;
+    private final QuestionMapper questionMapper;
     public ResponseEntity<List<Question>> getAllQuestions()
     {
         return ResponseEntity.ok(questionRepo.findAll());
@@ -59,21 +59,33 @@ public class QuestionService {
     }
     public ResponseEntity<List<Integer>> generateQuestionIds(String category, Integer numQ)
     {
+        if (numQ == null || numQ <= 0) 
+        {
+            return ResponseEntity.badRequest().build();
+        }
         List<Integer> questionIds = questionRepo.findRandomQuestionsByCategory(category, numQ);
         return ResponseEntity.ok(questionIds);
     }
-    public ResponseEntity<List<QuestionDTO>> generateQuestions(List<Integer> questionIds)
+    public ResponseEntity<List<QuestionDTO>> getQuestions(List<Integer> questionIds)
     {
         List<Question> questions = questionRepo.findAllById(questionIds);
-        List<QuestionDTO> questionForQuiz = new ArrayList<>();
-        for (Question question : questions)
-        {
-            questionForQuiz.add(questionMapper.toDTO(question));
-        }
-        return ResponseEntity.ok(questionForQuiz);
+        List<QuestionDTO> questionDTOs = questions.stream()
+                .map(questionMapper::toDTO)
+                .toList();
+
+        return ResponseEntity.ok(questionDTOs);
     }
 
     public ResponseEntity<Integer> calculateResult(List<Answer> userAnswers) {
+        if (userAnswers == null) 
+        {
+            return ResponseEntity.badRequest().build();
+        }
+        if (userAnswers.isEmpty()) 
+        {
+            return ResponseEntity.ok(0);
+        }
+
         int right = 0;
         for (Answer answer : userAnswers)
         {
