@@ -28,9 +28,9 @@ public class QuizController {
         return quizService.getQuiz(id);
     }
 
-    @PostMapping("submit/{id}")
-    public ResponseEntity<Integer> submitQuiz(@PathVariable Integer id, @RequestBody List<Answer> answer)
+    @PostMapping("submit")
+    public ResponseEntity<Integer> submitQuiz(@RequestBody List<Answer> answer)
     {
-        return quizService.calculateResult(id, answer);
+        return quizService.calculateResult(answer);
     }
 }
